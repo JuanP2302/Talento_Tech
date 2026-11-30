@@ -74,10 +74,10 @@ def index():
     graph_url=base64.b64encode(img.getvalue()).decode('utf-8')
     
     #---------------------TORTA-------------------
-    df_renewables = pd.read_csv('Website/static/archivo/04 share-electricity-renewables.csv')
-    df_wind = pd.read_csv('Website/static/archivo/11 share-electricity-wind.csv')
-    df_solar = pd.read_csv('Website/static/archivo/15 share-electricity-solar.csv')
-    df_hydro = pd.read_csv('Website/static/archivo/07 share-electricity-hydro.csv')
+    df_renewables = pd.read_csv('static/archivo/04 share-electricity-renewables.csv')
+    df_wind = pd.read_csv('static/archivo/11 share-electricity-wind.csv')
+    df_solar = pd.read_csv('static/archivo/15 share-electricity-solar.csv')
+    df_hydro = pd.read_csv('static/archivo/07 share-electricity-hydro.csv')
     
     year = df_renewables['Year'].max()
     renewables_data = df_renewables[df_renewables['Year'] == year]
@@ -110,8 +110,8 @@ def index():
     graph_url2 = base64.b64encode(img.getvalue()).decode('utf-8')
     #---------------------------------------------
     #----------GRAFICA DE LINEAS------------------
-    wind_data = pd.read_csv('Website/static/archivo/09 cumulative-installed-wind-energy-capacity-gigawatts.csv')
-    solar_data = pd.read_csv('Website/static/archivo/13 installed-solar-PV-capacity.csv')
+    wind_data = pd.read_csv('static/archivo/09 cumulative-installed-wind-energy-capacity-gigawatts.csv')
+    solar_data = pd.read_csv('static/archivo/13 installed-solar-PV-capacity.csv')
     
     wind_data = wind_data[['Year', 'Wind Capacity']].dropna()
     solar_data = solar_data[['Year', 'Solar Capacity']].dropna()
@@ -135,7 +135,7 @@ def index():
     plt.close()
     #---------------------------------------------
     #--------------GRAFICA DE AREA----------------
-    renewable_data = pd.read_csv('Website/static/archivo/02 modern-renewable-energy-consumption.csv')
+    renewable_data = pd.read_csv('static/archivo/02 modern-renewable-energy-consumption.csv')
     
     renewable_data = renewable_data[renewable_data['Entity'] == 'World']
     renewable_data['Total Renewable Energy'] = (renewable_data['Geo Biomass Other - TWh'] + renewable_data['Solar Generation - TWh'] + renewable_data['Wind Generation - TWh'] + renewable_data['Hydro Generation - TWh'])
@@ -181,7 +181,7 @@ def index():
     
     return render_template('index.html',porcentaje_renovable = porcentaje_renovable,error=error,graph_url = graph_url, graph_url2=graph_url2, graph_url3=graph_url3, graph_url4=graph_url4, data=data)
 
-if __name__ == '_main_':
+if __name__ == '__main__':
     if os.getenv('RENDER_ENV') == 'true':
         print("Running on Render")
         serve(app, host='0.0.0.0', port=5000)
